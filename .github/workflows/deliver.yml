@@ -52,6 +52,9 @@ jobs:
       - run: python -m pytest -q ${{ env.APP_DIR }}/tests
 
   build:
+    permissions:
+      contents: read
+      id-token: write
     name: Build
     needs: test
     if: github.event_name != 'pull_request'
@@ -82,6 +85,9 @@ jobs:
           } >> "$GITHUB_STEP_SUMMARY"
 
   deploy-dev:
+    permissions:
+      contents: read
+      id-token: write
     name: Deploy dev
     needs: build
     runs-on: ubuntu-latest
@@ -115,6 +121,9 @@ jobs:
           echo "### Dev: $URL  (smoke test passed)" >> "$GITHUB_STEP_SUMMARY"
 
   deploy-prod:
+    permissions:
+      contents: read
+      id-token: write
     name: Deploy prod (needs approval)
     needs: [build, deploy-dev]
     runs-on: ubuntu-latest
